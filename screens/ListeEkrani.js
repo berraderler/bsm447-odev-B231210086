@@ -8,7 +8,8 @@ const API_ADRESI = 'https://dummyjson.com/quotes?limit=30&skip=30';
 export default function ListeEkrani({ navigation }) {
   const [sozler, setSozler] = useState([]);
   const [yukleniyor, setYukleniyor] = useState(true);
-  const [arama, setArama] = useState('');                       // YENİ
+  const [arama, setArama] = useState('');      
+  const [yenileniyor, setYenileniyor] = useState(false);              
 
   async function sozleriGetir() {
     try {
@@ -22,9 +23,15 @@ export default function ListeEkrani({ navigation }) {
     }
   }
 
-  useEffect(() => {
+   useEffect(() => {
     sozleriGetir();
   }, []);
+
+  async function yenile() {
+    setYenileniyor(true);
+    await sozleriGetir();
+    setYenileniyor(false);
+  }
 
   // YENİ: aramaya göre süzülmüş liste
   const aranan = arama.trim().toLowerCase();
@@ -43,8 +50,8 @@ export default function ListeEkrani({ navigation }) {
   }
 
   return (
-    <View style={styles.kap}>                                     {/* YENİ: dış kutu */}
-      <TextInput                                                  // YENİ
+    <View style={styles.kap}>                                     
+      <TextInput                                                 
         style={styles.arama}
         placeholder="Söz ya da yazar ara..."
         value={arama}
@@ -55,8 +62,10 @@ export default function ListeEkrani({ navigation }) {
       />
 
       <FlatList
-        data={filtreliSozler}                                     // DEĞİŞTİ: sozler → filtreliSozler
+        data={filtreliSozler}                                    
         keyExtractor={(item) => item.id.toString()}
+        refreshing={yenileniyor}
+onRefresh={yenile}
         renderItem={({ item }) => (
           <Pressable
             style={styles.satir}
