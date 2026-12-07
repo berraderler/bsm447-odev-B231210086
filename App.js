@@ -2,9 +2,9 @@ import {NavigationContainer} from '@react-navigation/native';
 import {createNativeStackNavigator} from '@react-navigation/native-stack';
 import{createBottomTabNavigator} from '@react-navigation/bottom-tabs';
 
-import ListeEkrani from './src/screens/ListeEkrani';
-import DetayEkrani from './src/screens/DetayEkrani';
-import ProfilEkrani from './src/screens/ProfilEkrani';
+import ListeEkrani from './screens/ListeEkrani';
+import DetayEkrani from './screens/DetayEkrani';
+import KaydedilenlerEkrani from './screens/KaydedilenlerEkrani';
 
 const Stack = createNativeStackNavigator();
 const Tab = createBottomTabNavigator();

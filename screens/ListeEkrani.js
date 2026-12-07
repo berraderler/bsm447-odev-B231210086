@@ -69,7 +69,7 @@ onRefresh={yenile}
         renderItem={({ item }) => (
           <Pressable
             style={styles.satir}
-            onPress={() => navigation.navigate('Detay', { soz: item })}
+          onPress={() => navigation.navigate('Detay', { soz: item, tumSozler: sozler })}
           >
             <Text style={styles.soz} numberOfLines={2}>{item.quote}</Text>
             <Text style={styles.yazar}>{item.author}</Text>
